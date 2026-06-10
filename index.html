@@ -1,0 +1,672 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Free Online Tools – Word Counter, JSON Formatter, Case Converter & More</title>
+<meta name="description" content="Free online tools for everyone. Word counter, case converter, JSON formatter, text to speech, password generator and more. No signup needed.">
+<meta name="keywords" content="word counter online, case converter, JSON formatter, text to speech, password generator, number to words, free online tools India">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<!-- Replace with your real AdSense code after approval -->
+<!-- <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-XXXXXXXX" crossorigin="anonymous"></script> -->
+
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --blue:#1a56db;--blue-dark:#1e40af;--blue-light:#eff6ff;
+  --green:#059669;--green-light:#d1fae5;
+  --purple:#7c3aed;--purple-light:#ede9fe;
+  --orange:#ea580c;--orange-light:#fff7ed;
+  --pink:#db2777;--pink-light:#fdf2f8;
+  --teal:#0d9488;--teal-light:#f0fdfa;
+  --indigo:#4338ca;--indigo-light:#eef2ff;
+  --rose:#e11d48;--rose-light:#fff1f2;
+  --gray-50:#f9fafb;--gray-100:#f3f4f6;--gray-200:#e5e7eb;
+  --gray-400:#9ca3af;--gray-500:#6b7280;--gray-700:#374151;--gray-900:#111827;
+  --radius:12px;--shadow:0 1px 3px rgba(0,0,0,.1);--shadow-md:0 4px 6px -1px rgba(0,0,0,.1);
+}
+body{font-family:'Inter',sans-serif;background:var(--gray-50);color:var(--gray-900);min-height:100vh}
+
+/* HEADER */
+header{background:var(--blue);color:white;padding:0 1rem;position:sticky;top:0;z-index:100;box-shadow:0 2px 8px rgba(0,0,0,.2)}
+.header-inner{max-width:1100px;margin:0 auto;padding:.75rem 0;display:flex;align-items:center;gap:12px}
+.logo{font-size:1.2rem;font-weight:700;letter-spacing:-.3px;display:flex;align-items:center;gap:8px;text-decoration:none;color:white}
+.logo-icon{background:rgba(255,255,255,.2);width:34px;height:34px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:18px}
+.tagline{font-size:12px;opacity:.75;margin-left:auto}
+
+/* HERO */
+.hero{background:linear-gradient(135deg,#1a56db,#4338ca);color:white;padding:2.5rem 1rem 2rem;text-align:center}
+.hero h1{font-size:clamp(1.6rem,4vw,2.4rem);font-weight:700;letter-spacing:-.5px;margin-bottom:.5rem}
+.hero p{opacity:.85;font-size:1rem;margin-bottom:1.5rem}
+.tool-count-badge{display:inline-flex;align-items:center;gap:6px;background:rgba(255,255,255,.15);border:1px solid rgba(255,255,255,.3);border-radius:20px;padding:6px 16px;font-size:13px;font-weight:500}
+
+/* LAYOUT */
+.page{max-width:1100px;margin:0 auto;padding:2rem 1rem}
+
+/* AD BOX */
+.ad-box{background:white;border:1px dashed var(--gray-200);border-radius:8px;min-height:90px;display:flex;align-items:center;justify-content:center;color:var(--gray-400);font-size:12px;margin-bottom:2rem}
+
+/* TOOL GRID */
+.section-title{font-size:.75rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--gray-400);margin-bottom:1rem}
+.tools-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px;margin-bottom:2rem}
+.tool-card{background:white;border-radius:var(--radius);border:1.5px solid var(--gray-200);padding:1.25rem;cursor:pointer;transition:border-color .15s,box-shadow .15s;display:flex;align-items:flex-start;gap:12px}
+.tool-card:hover{border-color:var(--blue);box-shadow:var(--shadow-md)}
+.tool-card.active{border-color:var(--blue);background:var(--blue-light)}
+.tool-icon{width:42px;height:42px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:20px;flex-shrink:0}
+.tool-info .tool-name{font-size:.95rem;font-weight:600;color:var(--gray-900);margin-bottom:2px}
+.tool-info .tool-desc{font-size:.8rem;color:var(--gray-500);line-height:1.4}
+
+/* TOOL PANEL */
+.tool-panel{background:white;border-radius:var(--radius);box-shadow:var(--shadow-md);overflow:hidden;margin-bottom:2rem;display:none}
+.tool-panel.visible{display:block}
+.panel-header{padding:1.25rem 1.5rem;border-bottom:1px solid var(--gray-200);display:flex;align-items:center;gap:10px}
+.panel-header .ph-icon{width:36px;height:36px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:18px}
+.panel-header .ph-title{font-size:1.1rem;font-weight:700}
+.panel-header .ph-sub{font-size:.8rem;color:var(--gray-500);margin-top:1px}
+.panel-body{padding:1.5rem}
+
+/* INPUTS */
+textarea{width:100%;border:1.5px solid var(--gray-200);border-radius:8px;padding:.75rem 1rem;font-family:'Inter',monospace;font-size:.9rem;resize:vertical;min-height:140px;outline:none;transition:border-color .15s;color:var(--gray-900);background:white}
+textarea:focus{border-color:var(--blue)}
+input[type=text],input[type=number],select{width:100%;border:1.5px solid var(--gray-200);border-radius:8px;padding:.65rem 1rem;font-family:'Inter',sans-serif;font-size:.9rem;outline:none;transition:border-color .15s;color:var(--gray-900);background:white}
+input[type=text]:focus,input[type=number]:focus,select:focus{border-color:var(--blue)}
+
+/* BUTTONS */
+.btn-row{display:flex;flex-wrap:wrap;gap:8px;margin-top:.75rem}
+.btn{padding:.6rem 1.1rem;border-radius:7px;font-size:.85rem;font-weight:600;cursor:pointer;border:none;transition:all .15s;font-family:'Inter',sans-serif}
+.btn-primary{background:var(--blue);color:white}
+.btn-primary:hover{background:var(--blue-dark)}
+.btn-secondary{background:var(--gray-100);color:var(--gray-700);border:1px solid var(--gray-200)}
+.btn-secondary:hover{background:var(--gray-200)}
+.btn-green{background:var(--green);color:white}
+.btn-green:hover{background:#047857}
+
+/* STATS ROW */
+.stats-row{display:flex;flex-wrap:wrap;gap:8px;margin-top:1rem}
+.stat-chip{background:var(--gray-100);border-radius:8px;padding:.5rem .9rem;font-size:.8rem}
+.stat-chip span{font-weight:700;color:var(--blue);font-size:1rem;display:block}
+
+/* OUTPUT */
+.output-box{background:var(--gray-50);border:1.5px solid var(--gray-200);border-radius:8px;padding:.75rem 1rem;min-height:80px;font-size:.9rem;color:var(--gray-900);line-height:1.7;margin-top:.75rem;word-break:break-word;white-space:pre-wrap;font-family:'Inter',monospace}
+.output-label{font-size:.75rem;font-weight:600;text-transform:uppercase;letter-spacing:.05em;color:var(--gray-400);margin-top:1rem;margin-bottom:.35rem}
+
+/* COPY SUCCESS */
+.copy-toast{position:fixed;bottom:1.5rem;right:1.5rem;background:var(--gray-900);color:white;padding:.65rem 1.2rem;border-radius:8px;font-size:.85rem;font-weight:500;z-index:999;opacity:0;transition:opacity .2s}
+.copy-toast.show{opacity:1}
+
+/* PASSWORD SPECIFIC */
+.pw-options{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:.75rem 0}
+.pw-option{display:flex;align-items:center;gap:8px;font-size:.85rem;cursor:pointer}
+.pw-option input[type=checkbox]{width:16px;height:16px;accent-color:var(--blue);cursor:pointer}
+.pw-display{font-family:monospace;font-size:1.2rem;font-weight:700;letter-spacing:2px;background:var(--blue-light);border:2px solid var(--blue);border-radius:8px;padding:1rem;text-align:center;color:var(--blue-dark);margin-top:.75rem;word-break:break-all}
+
+/* TTS SPECIFIC */
+.tts-controls{display:flex;align-items:center;gap:8px;margin-top:.75rem;flex-wrap:wrap}
+.tts-controls label{font-size:.8rem;color:var(--gray-500);white-space:nowrap}
+.tts-controls input[type=range]{flex:1;min-width:80px;accent-color:var(--blue)}
+
+/* CASE BUTTONS */
+.case-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:8px;margin-top:.75rem}
+
+/* JSON */
+.json-valid{color:var(--green);font-size:.8rem;font-weight:600;margin-top:.5rem}
+.json-invalid{color:var(--rose);font-size:.8rem;font-weight:600;margin-top:.5rem}
+
+/* N2W */
+.n2w-result{font-size:1.1rem;font-weight:600;color:var(--blue-dark);background:var(--blue-light);border-radius:8px;padding:1rem;margin-top:.75rem;text-align:center;min-height:52px}
+
+/* INFO */
+.info-cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px;margin-bottom:2rem}
+.info-card{background:white;border-radius:var(--radius);padding:1.25rem;border:1px solid var(--gray-200)}
+.info-card h3{font-size:.9rem;font-weight:700;margin-bottom:.4rem}
+.info-card p{font-size:.8rem;color:var(--gray-500);line-height:1.6}
+
+footer{background:var(--gray-900);color:var(--gray-400);text-align:center;padding:1.5rem 1rem;font-size:12px}
+footer a{color:var(--gray-400);text-decoration:none}
+
+@media(max-width:600px){
+  .pw-options{grid-template-columns:1fr}
+  .case-grid{grid-template-columns:1fr 1fr}
+}
+/* Additional mobile-friendly tweaks */
+@media (max-width:600px) {
+  .header-inner{padding:.5rem 0;gap:8px}
+  .tagline{display:none}
+  .hero{padding:1.5rem 1rem}
+  .page{padding:1rem}
+  .tools-grid{grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:10px}
+  .tool-card{padding:1rem}
+  .tool-icon{width:38px;height:38px;font-size:18px}
+  .tool-info .tool-name{font-size:1rem}
+  textarea, input[type=text], input[type=number], select, .output-box{font-size:1rem;min-height:120px}
+  .panel-body{padding:1rem}
+  .btn-row{flex-direction:column;align-items:stretch}
+  .btn{width:100%;padding:.9rem 1rem;min-height:44px;border-radius:10px}
+  .btn + .btn{margin-top:8px}
+  .stats-row{flex-direction:column;align-items:flex-start}
+  .stat-chip{width:100%;display:flex;justify-content:space-between}
+  .pw-options{grid-template-columns:1fr}
+  .info-cards{grid-template-columns:1fr}
+  .ad-box{padding:1rem}
+  footer{font-size:13px;padding:1rem}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <a class="logo" href="#">
+      <div class="logo-icon">⚡</div>
+      ToolsKit.in
+    </a>
+    <span class="tagline">8 Free Tools · No Signup</span>
+  </div>
+</header>
+
+<div class="hero">
+  <h1>Free Online Tools for Everyone</h1>
+  <p>Fast, simple tools that work right in your browser. No downloads, no signup.</p>
+  <div class="tool-count-badge">⚡ 8 Tools Available · Completely Free</div>
+</div>
+
+<div class="page">
+
+  <!-- TOP AD -->
+  <div class="ad-box">Advertisement — Google AdSense (728×90)</div>
+
+  <!-- TOOL GRID -->
+  <div class="section-title">Choose a Tool</div>
+  <div class="tools-grid">
+    <div class="tool-card" onclick="openTool('word-counter',this)">
+      <div class="tool-icon" style="background:#eff6ff">📝</div>
+      <div class="tool-info">
+        <div class="tool-name">Word Counter</div>
+        <div class="tool-desc">Count words, characters, sentences & reading time</div>
+      </div>
+    </div>
+    <div class="tool-card" onclick="openTool('case-converter',this)">
+      <div class="tool-icon" style="background:#ede9fe">🔡</div>
+      <div class="tool-info">
+        <div class="tool-name">Case Converter</div>
+        <div class="tool-desc">UPPER, lower, Title, Sentence, camelCase & more</div>
+      </div>
+    </div>
+    <div class="tool-card" onclick="openTool('json-formatter',this)">
+      <div class="tool-icon" style="background:#fff7ed">{ }</div>
+      <div class="tool-info">
+        <div class="tool-name">JSON Formatter</div>
+        <div class="tool-desc">Beautify & validate JSON instantly</div>
+      </div>
+    </div>
+    <div class="tool-card" onclick="openTool('text-to-speech',this)">
+      <div class="tool-icon" style="background:#f0fdfa">🔊</div>
+      <div class="tool-info">
+        <div class="tool-name">Text to Speech</div>
+        <div class="tool-desc">Convert any text to audio in your browser</div>
+      </div>
+    </div>
+    <div class="tool-card" onclick="openTool('number-to-words',this)">
+      <div class="tool-icon" style="background:#fdf2f8">💯</div>
+      <div class="tool-info">
+        <div class="tool-name">Number to Words</div>
+        <div class="tool-desc">Convert numbers to Indian English words (for cheques)</div>
+      </div>
+    </div>
+    <div class="tool-card" onclick="openTool('password-gen',this)">
+      <div class="tool-icon" style="background:#eef2ff">🔐</div>
+      <div class="tool-info">
+        <div class="tool-name">Password Generator</div>
+        <div class="tool-desc">Generate strong random passwords instantly</div>
+      </div>
+    </div>
+    <div class="tool-card" onclick="openTool('whitespace',this)">
+      <div class="tool-icon" style="background:#fff1f2">✂️</div>
+      <div class="tool-info">
+        <div class="tool-name">Whitespace Remover</div>
+        <div class="tool-desc">Remove extra spaces, blank lines & trim text</div>
+      </div>
+    </div>
+    <div class="tool-card" onclick="openTool('duplicate-remover',this)">
+      <div class="tool-icon" style="background:#d1fae5">🧹</div>
+      <div class="tool-info">
+        <div class="tool-name">Duplicate Line Remover</div>
+        <div class="tool-desc">Remove duplicate lines from any list or text</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== TOOL PANELS ===== -->
+
+  <!-- 1. WORD COUNTER -->
+  <div class="tool-panel" id="panel-word-counter">
+    <div class="panel-header">
+      <div class="ph-icon" style="background:#eff6ff">📝</div>
+      <div><div class="ph-title">Word Counter</div><div class="ph-sub">Count words, characters, sentences and reading time</div></div>
+    </div>
+    <div class="panel-body">
+      <textarea id="wc-input" placeholder="Paste or type your text here..." oninput="countWords()"></textarea>
+      <div class="stats-row" id="wc-stats">
+        <div class="stat-chip"><span id="wc-words">0</span>Words</div>
+        <div class="stat-chip"><span id="wc-chars">0</span>Characters</div>
+        <div class="stat-chip"><span id="wc-chars-ns">0</span>Chars (no spaces)</div>
+        <div class="stat-chip"><span id="wc-sentences">0</span>Sentences</div>
+        <div class="stat-chip"><span id="wc-para">0</span>Paragraphs</div>
+        <div class="stat-chip"><span id="wc-read">0 sec</span>Reading time</div>
+      </div>
+      <div class="btn-row">
+        <button class="btn btn-secondary" onclick="document.getElementById('wc-input').value='';countWords()">Clear</button>
+        <button class="btn btn-primary" onclick="copyEl('wc-input')">Copy Text</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 2. CASE CONVERTER -->
+  <div class="tool-panel" id="panel-case-converter">
+    <div class="panel-header">
+      <div class="ph-icon" style="background:#ede9fe">🔡</div>
+      <div><div class="ph-title">Case Converter</div><div class="ph-sub">Convert text to any case format</div></div>
+    </div>
+    <div class="panel-body">
+      <textarea id="cc-input" placeholder="Type or paste your text here..."></textarea>
+      <div class="case-grid">
+        <button class="btn btn-secondary" onclick="convertCase('upper')">UPPER CASE</button>
+        <button class="btn btn-secondary" onclick="convertCase('lower')">lower case</button>
+        <button class="btn btn-secondary" onclick="convertCase('title')">Title Case</button>
+        <button class="btn btn-secondary" onclick="convertCase('sentence')">Sentence case</button>
+        <button class="btn btn-secondary" onclick="convertCase('camel')">camelCase</button>
+        <button class="btn btn-secondary" onclick="convertCase('pascal')">PascalCase</button>
+        <button class="btn btn-secondary" onclick="convertCase('snake')">snake_case</button>
+        <button class="btn btn-secondary" onclick="convertCase('kebab')">kebab-case</button>
+        <button class="btn btn-secondary" onclick="convertCase('alternating')">aLtErNaTiNg</button>
+        <button class="btn btn-secondary" onclick="convertCase('inverse')">iNVERSE cASE</button>
+      </div>
+      <div class="output-label">Output</div>
+      <div class="output-box" id="cc-output">Your converted text will appear here...</div>
+      <div class="btn-row">
+        <button class="btn btn-primary" onclick="copyText(document.getElementById('cc-output').textContent)">Copy Result</button>
+        <button class="btn btn-secondary" onclick="document.getElementById('cc-input').value='';document.getElementById('cc-output').textContent='Your converted text will appear here...'">Clear</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 3. JSON FORMATTER -->
+  <div class="tool-panel" id="panel-json-formatter">
+    <div class="panel-header">
+      <div class="ph-icon" style="background:#fff7ed;font-size:14px;font-weight:700;color:#ea580c">{ }</div>
+      <div><div class="ph-title">JSON Formatter & Validator</div><div class="ph-sub">Beautify, minify and validate JSON data</div></div>
+    </div>
+    <div class="panel-body">
+      <textarea id="json-input" placeholder='Paste your JSON here...&#10;Example: {"name":"Rahul","age":25,"city":"Mumbai"}'></textarea>
+      <div id="json-status"></div>
+      <div class="btn-row">
+        <button class="btn btn-primary" onclick="formatJSON(2)">✨ Beautify</button>
+        <button class="btn btn-secondary" onclick="formatJSON(0)">Minify</button>
+        <button class="btn btn-secondary" onclick="validateJSON()">Validate Only</button>
+        <button class="btn btn-secondary" onclick="document.getElementById('json-input').value='';document.getElementById('json-output').textContent='';document.getElementById('json-status').textContent=''">Clear</button>
+      </div>
+      <div class="output-label">Output</div>
+      <div class="output-box" id="json-output" style="max-height:300px;overflow-y:auto"></div>
+      <div class="btn-row">
+        <button class="btn btn-green" onclick="copyText(document.getElementById('json-output').textContent)">Copy Output</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 4. TEXT TO SPEECH -->
+  <div class="tool-panel" id="panel-text-to-speech">
+    <div class="panel-header">
+      <div class="ph-icon" style="background:#f0fdfa">🔊</div>
+      <div><div class="ph-title">Text to Speech</div><div class="ph-sub">Listen to any text read aloud in your browser</div></div>
+    </div>
+    <div class="panel-body">
+      <textarea id="tts-input" placeholder="Type or paste the text you want to hear...">Welcome to ToolsKit. This is a free text to speech tool. You can type any text here and click the Play button to hear it read aloud.</textarea>
+      <div class="tts-controls">
+        <label>Speed:</label>
+        <input type="range" id="tts-rate" min="0.5" max="2" step="0.1" value="1">
+        <span id="tts-rate-val" style="font-size:.8rem;font-weight:600;min-width:28px">1×</span>
+        <label>Pitch:</label>
+        <input type="range" id="tts-pitch" min="0.5" max="2" step="0.1" value="1">
+        <span id="tts-pitch-val" style="font-size:.8rem;font-weight:600;min-width:28px">1</span>
+      </div>
+      <div style="margin-top:.5rem;font-size:.8rem;color:var(--gray-500)">Voice:</div>
+      <select id="tts-voice" style="margin-top:.35rem"></select>
+      <div class="btn-row" style="margin-top:.75rem">
+        <button class="btn btn-primary" onclick="ttsPlay()" id="tts-play-btn">▶ Play</button>
+        <button class="btn btn-secondary" onclick="ttsPause()" id="tts-pause-btn" style="display:none">⏸ Pause</button>
+        <button class="btn btn-secondary" onclick="ttsStop()">⏹ Stop</button>
+      </div>
+      <div id="tts-note" style="font-size:.8rem;color:var(--gray-500);margin-top:.75rem">Note: Uses your browser's built-in speech engine. Works best in Chrome.</div>
+    </div>
+  </div>
+
+  <!-- 5. NUMBER TO WORDS -->
+  <div class="tool-panel" id="panel-number-to-words">
+    <div class="panel-header">
+      <div class="ph-icon" style="background:#fdf2f8">💯</div>
+      <div><div class="ph-title">Number to Words</div><div class="ph-sub">Convert numbers to Indian English words — useful for cheques & invoices</div></div>
+    </div>
+    <div class="panel-body">
+      <input type="number" id="n2w-input" placeholder="Enter a number e.g. 25000" oninput="convertN2W()" max="999999999999">
+      <div class="n2w-result" id="n2w-result">Result will appear here...</div>
+      <div class="btn-row" style="margin-top:.75rem">
+        <button class="btn btn-primary" onclick="copyText(document.getElementById('n2w-result').textContent)">Copy Result</button>
+        <button class="btn btn-secondary" onclick="document.getElementById('n2w-input').value='';document.getElementById('n2w-result').textContent='Result will appear here...'">Clear</button>
+      </div>
+      <div style="margin-top:1rem;font-size:.8rem;color:var(--gray-500)">
+        Try: 1000 → One Thousand | 100000 → One Lakh | 10000000 → One Crore
+      </div>
+    </div>
+  </div>
+
+  <!-- 6. PASSWORD GENERATOR -->
+  <div class="tool-panel" id="panel-password-gen">
+    <div class="panel-header">
+      <div class="ph-icon" style="background:#eef2ff">🔐</div>
+      <div><div class="ph-title">Password Generator</div><div class="ph-sub">Generate strong, random passwords instantly</div></div>
+    </div>
+    <div class="panel-body">
+      <label style="font-size:.85rem;font-weight:600;color:var(--gray-700)">Password Length: <span id="pw-len-val">16</span></label>
+      <input type="range" id="pw-len" min="6" max="64" value="16" oninput="document.getElementById('pw-len-val').textContent=this.value;generatePassword()" style="width:100%;margin:.5rem 0;accent-color:var(--blue)">
+      <div class="pw-options">
+        <label class="pw-option"><input type="checkbox" id="pw-upper" checked onchange="generatePassword()"> Uppercase (A-Z)</label>
+        <label class="pw-option"><input type="checkbox" id="pw-lower" checked onchange="generatePassword()"> Lowercase (a-z)</label>
+        <label class="pw-option"><input type="checkbox" id="pw-nums" checked onchange="generatePassword()"> Numbers (0-9)</label>
+        <label class="pw-option"><input type="checkbox" id="pw-sym" onchange="generatePassword()"> Symbols (!@#$)</label>
+      </div>
+      <div class="pw-display" id="pw-display">Click Generate</div>
+      <div class="btn-row" style="margin-top:.75rem">
+        <button class="btn btn-primary" onclick="generatePassword()">🔄 Generate New</button>
+        <button class="btn btn-green" onclick="copyText(document.getElementById('pw-display').textContent)">Copy Password</button>
+      </div>
+      <div id="pw-strength" style="margin-top:.75rem;font-size:.85rem;font-weight:600"></div>
+    </div>
+  </div>
+
+  <!-- 7. WHITESPACE REMOVER -->
+  <div class="tool-panel" id="panel-whitespace">
+    <div class="panel-header">
+      <div class="ph-icon" style="background:#fff1f2">✂️</div>
+      <div><div class="ph-title">Whitespace Remover</div><div class="ph-sub">Remove extra spaces, blank lines and clean up text</div></div>
+    </div>
+    <div class="panel-body">
+      <textarea id="ws-input" placeholder="Paste your messy text here..."></textarea>
+      <div class="btn-row">
+        <button class="btn btn-primary" onclick="removeWS('extra')">Remove Extra Spaces</button>
+        <button class="btn btn-secondary" onclick="removeWS('all')">Remove ALL Spaces</button>
+        <button class="btn btn-secondary" onclick="removeWS('lines')">Remove Blank Lines</button>
+        <button class="btn btn-secondary" onclick="removeWS('trim')">Trim Each Line</button>
+        <button class="btn btn-secondary" onclick="removeWS('newlines')">Remove Newlines</button>
+      </div>
+      <div class="output-label">Output</div>
+      <div class="output-box" id="ws-output">Result will appear here...</div>
+      <div class="btn-row">
+        <button class="btn btn-green" onclick="copyText(document.getElementById('ws-output').textContent)">Copy Result</button>
+        <button class="btn btn-secondary" onclick="document.getElementById('ws-input').value='';document.getElementById('ws-output').textContent='Result will appear here...'">Clear</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 8. DUPLICATE REMOVER -->
+  <div class="tool-panel" id="panel-duplicate-remover">
+    <div class="panel-header">
+      <div class="ph-icon" style="background:#d1fae5">🧹</div>
+      <div><div class="ph-title">Duplicate Line Remover</div><div class="ph-sub">Remove duplicate lines from any list or text</div></div>
+    </div>
+    <div class="panel-body">
+      <textarea id="dr-input" placeholder="Paste your list here, one item per line...&#10;&#10;apple&#10;banana&#10;apple&#10;mango&#10;banana"></textarea>
+      <div class="btn-row">
+        <button class="btn btn-primary" onclick="removeDupes(false)">Remove Duplicates</button>
+        <button class="btn btn-secondary" onclick="removeDupes(true)">Remove + Sort</button>
+        <button class="btn btn-secondary" onclick="document.getElementById('dr-input').value='';document.getElementById('dr-output').textContent='';document.getElementById('dr-stats').textContent=''">Clear</button>
+      </div>
+      <div id="dr-stats" style="font-size:.85rem;color:var(--green);font-weight:600;margin-top:.5rem"></div>
+      <div class="output-label">Cleaned Output</div>
+      <div class="output-box" id="dr-output">Result will appear here...</div>
+      <div class="btn-row">
+        <button class="btn btn-green" onclick="copyText(document.getElementById('dr-output').textContent)">Copy Result</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- BOTTOM AD -->
+  <div class="ad-box">Advertisement — Google AdSense (728×90)</div>
+
+  <!-- INFO CARDS (SEO) -->
+  <div class="section-title">Why use ToolsKit?</div>
+  <div class="info-cards">
+    <div class="info-card">
+      <h3>⚡ Instant & Free</h3>
+      <p>All tools work instantly in your browser. No signup, no downloads, completely free forever.</p>
+    </div>
+    <div class="info-card">
+      <h3>🔒 Privacy First</h3>
+      <p>Your text never leaves your device. Everything runs locally in your browser.</p>
+    </div>
+    <div class="info-card">
+      <h3>📱 Works on Mobile</h3>
+      <p>Fully responsive design. Use any tool on your phone, tablet or laptop easily.</p>
+    </div>
+    <div class="info-card">
+      <h3>🇮🇳 Made for India</h3>
+      <p>Number to words in Indian format (Lakhs, Crores). Perfect for cheques and invoices.</p>
+    </div>
+  </div>
+
+</div>
+
+<div class="copy-toast" id="toast">✓ Copied to clipboard!</div>
+
+<footer>
+  <p>© 2025 ToolsKit.in · Free Online Tools · No Signup Required</p>
+  <p style="margin-top:6px"><a href="#">Privacy Policy</a> · <a href="#">Contact</a> · <a href="#">About</a></p>
+</footer>
+
+<script>
+// ---- NAVIGATION ----
+let activeCard = null;
+function openTool(id, card) {
+  document.querySelectorAll('.tool-panel').forEach(p => p.classList.remove('visible'));
+  document.querySelectorAll('.tool-card').forEach(c => c.classList.remove('active'));
+  const panel = document.getElementById('panel-' + id);
+  panel.classList.add('visible');
+  card.classList.add('active');
+  panel.scrollIntoView({behavior:'smooth', block:'start'});
+  if (id === 'text-to-speech') initTTS();
+  if (id === 'password-gen') generatePassword();
+}
+
+// ---- COPY UTILS ----
+function copyText(text) {
+  if (!text || text === 'Result will appear here...' || text === 'Your converted text will appear here...') return;
+  navigator.clipboard.writeText(text).then(() => showToast());
+}
+function copyEl(id) {
+  copyText(document.getElementById(id).value);
+}
+function showToast() {
+  const t = document.getElementById('toast');
+  t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 2000);
+}
+
+// ---- 1. WORD COUNTER ----
+function countWords() {
+  const text = document.getElementById('wc-input').value;
+  const words = text.trim() === '' ? 0 : text.trim().split(/\s+/).filter(w => w.length > 0).length;
+  const chars = text.length;
+  const charsNS = text.replace(/\s/g,'').length;
+  const sentences = text.trim() === '' ? 0 : (text.match(/[.!?]+/g) || []).length || (text.trim() ? 1 : 0);
+  const paras = text.trim() === '' ? 0 : text.split(/\n\s*\n/).filter(p => p.trim()).length || (text.trim() ? 1 : 0);
+  const readSec = Math.ceil(words / 3.5);
+  const readStr = readSec < 60 ? readSec + ' sec' : Math.ceil(readSec/60) + ' min';
+  document.getElementById('wc-words').textContent = words;
+  document.getElementById('wc-chars').textContent = chars;
+  document.getElementById('wc-chars-ns').textContent = charsNS;
+  document.getElementById('wc-sentences').textContent = sentences;
+  document.getElementById('wc-para').textContent = paras;
+  document.getElementById('wc-read').textContent = readStr;
+}
+
+// ---- 2. CASE CONVERTER ----
+function convertCase(type) {
+  const text = document.getElementById('cc-input').value;
+  if (!text.trim()) { document.getElementById('cc-output').textContent = 'Please enter some text first.'; return; }
+  let out = '';
+  switch(type) {
+    case 'upper': out = text.toUpperCase(); break;
+    case 'lower': out = text.toLowerCase(); break;
+    case 'title': out = text.toLowerCase().replace(/(?:^|\s)\S/g, c => c.toUpperCase()); break;
+    case 'sentence': out = text.toLowerCase().replace(/(^\s*\w|[.!?]\s*\w)/g, c => c.toUpperCase()); break;
+    case 'camel': out = text.toLowerCase().replace(/[^a-zA-Z0-9]+(.)/g, (_,c) => c.toUpperCase()); break;
+    case 'pascal': out = text.toLowerCase().replace(/(^|[^a-zA-Z0-9]+)(.)/g, (_,s,c) => c.toUpperCase()); break;
+    case 'snake': out = text.toLowerCase().replace(/\s+/g,'_').replace(/[^a-z0-9_]/g,''); break;
+    case 'kebab': out = text.toLowerCase().replace(/\s+/g,'-').replace(/[^a-z0-9-]/g,''); break;
+    case 'alternating': out = text.split('').map((c,i) => i%2===0 ? c.toLowerCase() : c.toUpperCase()).join(''); break;
+    case 'inverse': out = text.split('').map(c => c === c.toUpperCase() ? c.toLowerCase() : c.toUpperCase()).join(''); break;
+  }
+  document.getElementById('cc-output').textContent = out;
+}
+
+// ---- 3. JSON FORMATTER ----
+function formatJSON(spaces) {
+  const input = document.getElementById('json-input').value.trim();
+  const status = document.getElementById('json-status');
+  const output = document.getElementById('json-output');
+  if (!input) { status.innerHTML='<span class="json-invalid">Please paste some JSON first.</span>'; return; }
+  try {
+    const parsed = JSON.parse(input);
+    output.textContent = JSON.stringify(parsed, null, spaces);
+    status.innerHTML = '<span class="json-valid">✓ Valid JSON</span>';
+  } catch(e) {
+    status.innerHTML = `<span class="json-invalid">✗ Invalid JSON: ${e.message}</span>`;
+    output.textContent = '';
+  }
+}
+function validateJSON() {
+  const input = document.getElementById('json-input').value.trim();
+  const status = document.getElementById('json-status');
+  try { JSON.parse(input); status.innerHTML='<span class="json-valid">✓ Valid JSON — no errors found!</span>'; }
+  catch(e) { status.innerHTML=`<span class="json-invalid">✗ Invalid: ${e.message}</span>`; }
+}
+
+// ---- 4. TEXT TO SPEECH ----
+let ttsUtterance = null;
+let ttsVoices = [];
+function initTTS() {
+  const sel = document.getElementById('tts-voice');
+  function loadVoices() {
+    ttsVoices = speechSynthesis.getVoices();
+    sel.innerHTML = ttsVoices.map((v,i) => `<option value="${i}">${v.name} (${v.lang})</option>`).join('');
+  }
+  loadVoices();
+  speechSynthesis.onvoiceschanged = loadVoices;
+  document.getElementById('tts-rate').oninput = e => document.getElementById('tts-rate-val').textContent = parseFloat(e.target.value).toFixed(1) + '×';
+  document.getElementById('tts-pitch').oninput = e => document.getElementById('tts-pitch-val').textContent = parseFloat(e.target.value).toFixed(1);
+}
+function ttsPlay() {
+  const text = document.getElementById('tts-input').value.trim();
+  if (!text) return;
+  speechSynthesis.cancel();
+  ttsUtterance = new SpeechSynthesisUtterance(text);
+  const vi = document.getElementById('tts-voice').value;
+  if (ttsVoices[vi]) ttsUtterance.voice = ttsVoices[vi];
+  ttsUtterance.rate = parseFloat(document.getElementById('tts-rate').value);
+  ttsUtterance.pitch = parseFloat(document.getElementById('tts-pitch').value);
+  ttsUtterance.onend = () => { document.getElementById('tts-play-btn').style.display=''; document.getElementById('tts-pause-btn').style.display='none'; };
+  speechSynthesis.speak(ttsUtterance);
+  document.getElementById('tts-play-btn').style.display='none';
+  document.getElementById('tts-pause-btn').style.display='';
+}
+function ttsPause() {
+  if (speechSynthesis.speaking && !speechSynthesis.paused) { speechSynthesis.pause(); document.getElementById('tts-pause-btn').textContent='▶ Resume'; }
+  else { speechSynthesis.resume(); document.getElementById('tts-pause-btn').textContent='⏸ Pause'; }
+}
+function ttsStop() {
+  speechSynthesis.cancel();
+  document.getElementById('tts-play-btn').style.display='';
+  document.getElementById('tts-pause-btn').style.display='none';
+  document.getElementById('tts-pause-btn').textContent='⏸ Pause';
+}
+
+// ---- 5. NUMBER TO WORDS (Indian System) ----
+const ones = ['','One','Two','Three','Four','Five','Six','Seven','Eight','Nine','Ten','Eleven','Twelve','Thirteen','Fourteen','Fifteen','Sixteen','Seventeen','Eighteen','Nineteen'];
+const tens = ['','','Twenty','Thirty','Forty','Fifty','Sixty','Seventy','Eighty','Ninety'];
+function numToWords(n) {
+  if (n === 0) return 'Zero';
+  if (n < 0) return 'Minus ' + numToWords(-n);
+  let result = '';
+  if (n >= 10000000) { result += numToWords(Math.floor(n/10000000)) + ' Crore '; n %= 10000000; }
+  if (n >= 100000) { result += numToWords(Math.floor(n/100000)) + ' Lakh '; n %= 100000; }
+  if (n >= 1000) { result += numToWords(Math.floor(n/1000)) + ' Thousand '; n %= 1000; }
+  if (n >= 100) { result += ones[Math.floor(n/100)] + ' Hundred '; n %= 100; }
+  if (n >= 20) { result += tens[Math.floor(n/10)] + (n%10 ? ' ' + ones[n%10] : ''); }
+  else if (n > 0) { result += ones[n]; }
+  return result.trim();
+}
+function convertN2W() {
+  const val = document.getElementById('n2w-input').value.trim();
+  const out = document.getElementById('n2w-result');
+  if (!val) { out.textContent = 'Result will appear here...'; return; }
+  const num = parseInt(val);
+  if (isNaN(num) || num > 999999999999) { out.textContent = 'Please enter a valid number (up to 999,999,999,999)'; return; }
+  out.textContent = numToWords(num) + ' Only';
+}
+
+// ---- 6. PASSWORD GENERATOR ----
+function generatePassword() {
+  const len = parseInt(document.getElementById('pw-len').value);
+  const useUpper = document.getElementById('pw-upper').checked;
+  const useLower = document.getElementById('pw-lower').checked;
+  const useNums = document.getElementById('pw-nums').checked;
+  const useSym = document.getElementById('pw-sym').checked;
+  let chars = '';
+  if (useUpper) chars += 'ABCDEFGHIJKLMNOPQRSTUVWXYZ';
+  if (useLower) chars += 'abcdefghijklmnopqrstuvwxyz';
+  if (useNums) chars += '0123456789';
+  if (useSym) chars += '!@#$%^&*()_+-=[]{}|;:,.<>?';
+  if (!chars) { document.getElementById('pw-display').textContent = 'Select at least one option'; return; }
+  let pw = '';
+  const arr = new Uint32Array(len);
+  crypto.getRandomValues(arr);
+  for (let i = 0; i < len; i++) pw += chars[arr[i] % chars.length];
+  document.getElementById('pw-display').textContent = pw;
+  const types = [useUpper, useLower, useNums, useSym].filter(Boolean).length;
+  const strengthEl = document.getElementById('pw-strength');
+  if (len < 8 || types < 2) strengthEl.innerHTML = '<span style="color:#dc2626">Weak password</span>';
+  else if (len < 12 || types < 3) strengthEl.innerHTML = '<span style="color:#d97706">Medium strength</span>';
+  else strengthEl.innerHTML = '<span style="color:#059669">Strong password ✓</span>';
+}
+
+// ---- 7. WHITESPACE REMOVER ----
+function removeWS(type) {
+  const text = document.getElementById('ws-input').value;
+  let out = '';
+  switch(type) {
+    case 'extra': out = text.replace(/[ \t]+/g,' ').replace(/^ | $/gm,''); break;
+    case 'all': out = text.replace(/\s/g,''); break;
+    case 'lines': out = text.split('\n').filter(l => l.trim()).join('\n'); break;
+    case 'trim': out = text.split('\n').map(l => l.trim()).join('\n'); break;
+    case 'newlines': out = text.replace(/\n/g,' ').replace(/\s+/g,' ').trim(); break;
+  }
+  document.getElementById('ws-output').textContent = out || '(empty result)';
+}
+
+// ---- 8. DUPLICATE REMOVER ----
+function removeDupes(sort) {
+  const lines = document.getElementById('dr-input').value.split('\n');
+  const original = lines.length;
+  let unique = [...new Set(lines.map(l => l.trim()))].filter(l => l);
+  if (sort) unique.sort((a,b) => a.localeCompare(b));
+  const removed = original - unique.length;
+  document.getElementById('dr-output').textContent = unique.join('\n');
+  document.getElementById('dr-stats').textContent = removed > 0 ? `✓ Removed ${removed} duplicate(s). ${unique.length} unique lines remaining.` : '✓ No duplicates found.';
+}
+
+// Auto-open first tool
+document.querySelector('.tool-card').click();
+</script>
+</body>
+</html>
